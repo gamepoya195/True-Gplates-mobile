@@ -1,0 +1,24 @@
+# Build outputs
+build/
+.cxx/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.so
+
+# Dependency superbuild (tools/build-deps-native.sh)
+gplates-android-deps/
+
+# Upstream GPlates source (fetched by tools/fetch-gplates.sh)
+vendor/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
