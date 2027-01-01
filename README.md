@@ -95,7 +95,7 @@ and adapted only by tiny `#ifdef GPLATES_ANDROID` guards applied at build time
 | Gesture              | GPlates mobile            | Krita mobile analogue     |
 |----------------------|---------------------------|---------------------------|
 | One-finger drag      | Drag globe                | Pan canvas                |
-| Pinch                | Zoom + roll view           | Zoom & rotate canvas      |
+| Pinch                | Zoom + roll view          | Zoom & rotate canvas      |
 | Two-finger drag      | Rotate globe fast         | Pan canvas                |
 | Tap                  | Query position/features   | Tool invocation           |
 | Long press           | Touch HUD                 | Brush HUD                 |
