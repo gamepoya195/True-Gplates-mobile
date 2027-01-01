@@ -7,14 +7,13 @@ name: Build APK
 # Mirrors BUILDING.md:
 #   1. fetch pristine GPlates 2.5 source (official gplates/gplates tag)
 #   2. apply the tiny Android patches (tools/apply-patches.sh)
-#   3. cross-compile zlib / Boost / CGAL / PROJ / GDAL for arm64-v8a
+#   3. cross-compile zlib / SQLite / Boost / CGAL / PROJ / GDAL for arm64-v8a
 #      (same recipe as tools/docker/Dockerfile)
 #   4. install Qt 6.8.2 for Android (aqtinstall)
 #   5. gradle assembleRelease + sign + publish as a Release
 #
-# NOTE: copy this file to .github/workflows/build-apk.yml (GitHub web UI:
-# Add file -> Create new file) to activate it. The CI token cannot create
-# .github/workflows/ paths directly.
+# NOTE: reference copy. The ACTIVE workflow lives at
+# .github/workflows/android-apk.yml (identical content, kept in sync).
 
 on:
   workflow_dispatch:
@@ -52,7 +51,7 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Set up Android SDK (platform 36, NDK r27, CMake)
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           packages: |
             platforms;android-36
@@ -65,7 +64,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             ninja-build curl ca-certificates python3 python3-pip \
-            xsltproc bison pkg-config autoconf automake libtool patch unzip zip file
+            xsltproc bison pkg-config autoconf automake libtool patch unzip zip file sqlite3
 
       - name: Install Qt 6.8.2 for Android (arm64-v8a)
         run: |
@@ -92,7 +91,7 @@ jobs:
       # ------------------------------------------------------------------
       # 2. Cross-compile third-party deps (recipe from tools/docker/Dockerfile)
       # ------------------------------------------------------------------
-      - name: Build deps (zlib, Boost, CGAL, PROJ, GDAL)
+      - name: Build deps (zlib, SQLite, Boost, CGAL, PROJ, GDAL)
         run: |
           set -eux
           NDK="$ANDROID_SDK_ROOT/ndk/$NDK_VERSION"
@@ -108,7 +107,7 @@ jobs:
           }
 
           # --- zlib ---
-          git clone --depth 1 -b v1.3.1 https://github.com/madler/zlib.git /tmp/zlib
+          git clone --depth 1 -b v1.3.1 https://github.com/madder/zlib.git /tmp/zlib
           ndkcmake -S /tmp/zlib -B /tmp/zlib/build -DBUILD_SHARED_LIBS=OFF
           cmake --build /tmp/zlib/build && cmake --install /tmp/zlib/build
 
@@ -126,12 +125,25 @@ jobs:
             define=BOOST_FILESYSTEM_NO_DEPRECATED \
             -j"$(nproc)" install --prefix="$PREFIX"
 
+          # --- SQLite3 (required by PROJ >= 3.11; PROJ has no build-without-sqlite mode) ---
+          curl -fL -o /tmp/sqlite.zip \
+            https://www.sqlite.org/2024/sqlite-amalgamation-3450100.zip
+          unzip -q /tmp/sqlite.zip -d /tmp
+          NDK_BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          "$NDK_BIN/clang" --target=aarch64-linux-android"$API" -O2 -fPIC \
+            -c /tmp/sqlite-amalgamation-3450100/sqlite3.c -o /tmp/sqlite3.o
+          mkdir -p "$PREFIX/include" "$PREFIX/lib"
+          cp /tmp/sqlite-amalgamation-3450100/sqlite3.h "$PREFIX/include/"
+          "$NDK_BIN/llvm-ar" rcs "$PREFIX/lib/libsqlite3.a" /tmp/sqlite3.o
+          ls -l "$PREFIX/lib/libsqlite3.a"
+
           # --- PROJ ---
           cd "$GITHUB_WORKSPACE"
           curl -fL -o /tmp/proj.tar.gz https://download.osgeo.org/proj/proj-9.5.0.tar.gz
           tar xf /tmp/proj.tar.gz -C /tmp
           ndkcmake -S /tmp/proj-9.5.0 -B /tmp/proj-build -DBUILD_SHARED_LIBS=OFF \
-            -DENABLE_TIFF=OFF -DENABLE_CURL=OFF -DENABLE_SQLITE3=OFF \
+            -DCMAKE_PREFIX_PATH="$PREFIX" \
+            -DENABLE_TIFF=OFF -DENABLE_CURL=OFF \
             -DBUILD_PROJSYNC=OFF -DBUILD_PROJINFO=OFF
           cmake --build /tmp/proj-build && cmake --install /tmp/proj-build
 
