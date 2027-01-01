@@ -1,0 +1,155 @@
+Only in vendor/GPlates-GPlates-2.5: .gplates-android-patched
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/AgeModelReader.cc vendor/GPlates-GPlates-2.5/src/file-io/AgeModelReader.cc
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/AgeModelReader.cc	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/file-io/AgeModelReader.cc	2026-12-04 07:24:50.000000000 +0000
+@@ -80,7 +80,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-			QString::SkipEmptyParts
++			Qt::SkipEmptyParts
+ #endif
+ 		);
+ 
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/CptReader.h vendor/GPlates-GPlates-2.5/src/file-io/CptReader.h
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/CptReader.h	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/file-io/CptReader.h	2026-12-04 07:24:50.000000000 +0000
+@@ -706,7 +706,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 					Qt::SkipEmptyParts
+ #else
+-					QString::SkipEmptyParts
++					Qt::SkipEmptyParts
+ #endif
+ 				);
+ 				if (tokens.count() == 2 && tokens.at(0) == "COLOR_MODEL")
+@@ -1224,7 +1224,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 					Qt::SkipEmptyParts
+ #else
+-					QString::SkipEmptyParts
++					Qt::SkipEmptyParts
+ #endif
+ 				);
+ 
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/GdalRasterWriter.cc vendor/GPlates-GPlates-2.5/src/file-io/GdalRasterWriter.cc
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/GdalRasterWriter.cc	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/file-io/GdalRasterWriter.cc	2026-12-04 07:24:50.000000000 +0000
+@@ -172,7 +172,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 					Qt::SkipEmptyParts,
+ #else
+-					QString::SkipEmptyParts,
++					Qt::SkipEmptyParts,
+ #endif
+ 					Qt::CaseInsensitive);
+ 
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/GpmlStructuralTypeReaderUtils.cc vendor/GPlates-GPlates-2.5/src/file-io/GpmlStructuralTypeReaderUtils.cc
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/GpmlStructuralTypeReaderUtils.cc	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/file-io/GpmlStructuralTypeReaderUtils.cc	2026-12-04 07:24:50.000000000 +0000
+@@ -1102,7 +1102,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 				Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 			);
+ 
+@@ -1176,7 +1176,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 				Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 			);
+ 
+@@ -1679,7 +1679,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 					Qt::SkipEmptyParts
+ #else
+-						QString::SkipEmptyParts
++						Qt::SkipEmptyParts
+ #endif
+ 				);
+ 		if (current_token_numbers.size() != 1)
+@@ -1742,7 +1742,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 						Qt::SkipEmptyParts
+ #else
+-							QString::SkipEmptyParts
++							Qt::SkipEmptyParts
+ #endif
+ 					);
+ 			++comma_separated_token_index;
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/HellingerReader.cc vendor/GPlates-GPlates-2.5/src/file-io/HellingerReader.cc
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/file-io/HellingerReader.cc	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/file-io/HellingerReader.cc	2026-12-04 07:24:50.000000000 +0000
+@@ -99,7 +99,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 		);
+ 		if (fields.length() != 3){
+@@ -253,7 +253,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 		).size() == 1)
+ 		{
+@@ -275,7 +275,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 		);
+ 
+@@ -710,7 +710,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 		);
+ 		if (list.size() == 1)
+@@ -940,7 +940,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 				Qt::SkipEmptyParts
+ #else
+-					QString::SkipEmptyParts
++					Qt::SkipEmptyParts
+ #endif
+ 				);
+ 				GPlatesMaths::LatLonPoint llp(fields.at(1).toDouble(),fields.at(0).toDouble());
+@@ -972,7 +972,7 @@
+ #if QT_VERSION >= QT_VERSION_CHECK(5,15,0)
+ 			Qt::SkipEmptyParts
+ #else
+-				QString::SkipEmptyParts
++				Qt::SkipEmptyParts
+ #endif
+ 		);
+ 
+diff -ru /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/model/Metadata.h vendor/GPlates-GPlates-2.5/src/model/Metadata.h
+--- /home/z/my-project/pristine2/GPlates-GPlates-2.5/src/model/Metadata.h	2024-04-14 11:40:03.000000000 +0000
++++ vendor/GPlates-GPlates-2.5/src/model/Metadata.h	2026-12-04 07:24:50.000000000 +0000
+@@ -39,7 +39,9 @@
+ 
+ #include "file-io/XmlWriter.h"
+ 
++#ifndef GPLATES_ANDROID  // XQuery (QtXmlPatterns) is unavailable on Android/Qt6
+ #include "utils/XQueryUtils.h"
++#endif
+ 
+ namespace GPlatesModel
+ {
