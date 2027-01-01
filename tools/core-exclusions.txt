@@ -1,0 +1,59 @@
+# core-exclusions.txt — files removed from the Android core build, by module.
+#
+# Format:  <module or *>: <python regex matched against the file name>
+#
+# Rationale (details in PORTING.md §What-is-excluded):
+#  - Python embedding (GPLATES_ENABLE_PYTHON=off equivalent): Android v1 has no console.
+#  - Qt-Widgets / desktop-dialog dependencies (Hellinger workflow pulls QDialog files).
+#  - QtXmlPatterns (removed in Qt 6): the GeoSciML/XQuery import path. GPML, PLATES
+#    line/rotation, Shapefile and GeoJSON (via OGR) remain fully supported.
+#  - Export writers (QRegExp, desktop feedback dialogs): v1 is a viewer/analyser.
+#  - Rasters / scalar fields / velocity fields / 3D: heavy GL-only desktop features.
+#  - The layer-framework cluster (ApplicationState, LayerTask*, LayerProxy*): the
+#    Android bridge drives ReconstructionGraph/ReconstructUtils directly, exactly like
+#    the upstream headless demo (src/gplates_demo_no_gui_main.cc).
+
+# ---- global: keep everything -------------------------------------------------
+
+# ---- scribe: keep everything --------------------------------------------------
+
+# ---- maths --------------------------------------------------------------------
+maths: ^Python|^deprecated/
+
+# ---- model --------------------------------------------------------------------
+model: ^deprecated/
+
+# ---- property-values ----------------------------------------------------------
+property-values: ^deprecated/
+
+# ---- feature-visitors ---------------------------------------------------------
+
+# ---- utils --------------------------------------------------------------------
+utils: ^XQueryUtils|^ConfigBundle|PythonConfiguration
+
+# ---- file-io ------------------------------------------------------------------
+# Python + desktop dialog + QtXmlPatterns + exporters + rasters + Hellinger.
+file-io: ^Python|^deprecated/
+file-io: Hellinger
+file-io: Geosciml|Gsml|ArbitraryXmlReader|ArbitraryNodeProcessor
+file-io: Export|TemplateFilenameSequence
+file-io: OgrWriter|GMTFormatWriter|Plates.*Writer|GpmlOutputVisitor|GpmlPropertyStructuralTypeWriter|GpmlWriter|FeatureCollectionFileFormatWriter|FeatureCollectionFileFormatTemplate
+file-io: GdalRaster|Raster|CptReader|AgeModel|OgrFeatureCollectionWriter|SaveFileDialog|ReadFileProgressDialog|TemporaryInputOutputStream
+file-io: ZipFileInclusionFilter|Zip
+file-io: StandaloneBundle
+
+# ---- app-logic ----------------------------------------------------------------
+# Layer framework, desktop prefs, rasters, topology proxy plumbing.
+app-logic: ^ApplicationState|^UserPreferences|^LogModel
+app-logic: ^Layer|^CoRegistration
+app-logic: Raster|ScalarField3D|Velocity|Citcoms|Terra|GenerateVelocity
+app-logic: ReconstructGraph|^ReconstructLayerTask|^Reconstruction\.cc|^Reconstruction\.h|ReconstructionLayerProxy
+app-logic: AgeModelCollection|ExtractRaster|ExtractScalarField|ExtractVelocity
+app-logic: Topology(N|Network|Boundary)Resolver|TopologyUtils|TopologyInteriorBuilder|ResolvedTopological|TopologySections
+app-logic: AssignPlateIds|FlowlineGeometryPopulator|MotionPathGeometryPopulator
+app-logic: ^Python|^deprecated/
+app-logic: AppLogicFacade|FeatureCollectionFileIO
+app-logic: SceneLighting|TimeDependentOptions|TranscribeRectangularRegion
+
+# ---- any module ---------------------------------------------------------------
+*: ^deprecated/
