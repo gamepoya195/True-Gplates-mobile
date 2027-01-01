@@ -107,7 +107,7 @@ jobs:
           }
 
           # --- zlib ---
-          git clone --depth 1 -b v1.3.1 https://github.com/madder/zlib.git /tmp/zlib
+          git clone --depth 1 -b v1.3.1 https://github.com/madler/zlib.git /tmp/zlib
           ndkcmake -S /tmp/zlib -B /tmp/zlib/build -DBUILD_SHARED_LIBS=OFF
           cmake --build /tmp/zlib/build && cmake --install /tmp/zlib/build
 
