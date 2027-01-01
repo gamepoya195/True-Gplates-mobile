@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-first theme matching the QML palette (deep-ocean blue). -->
+    <style name="Theme.GPlates" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#04121D</item>
+        <item name="android:statusBarColor">#04121D</item>
+        <item name="android:navigationBarColor">#04121D</item>
+    </style>
+</resources>
