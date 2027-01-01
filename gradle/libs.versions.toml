@@ -1,0 +1,21 @@
+[versions]
+agp = "8.7.3"          # AGP 8.7+ supports compileSdk 36; use 8.9+ if you target canary NDKs
+kotlin = "2.0.21"
+ndk = "27.2.12479018"  # r27 LTS; r28 also works
+cmake = "3.31.1"       # NDK ships its own CMake; this pins the studio-bundled one
+appcompat = "1.7.0"
+coreKtx = "1.15.0"
+activity = "1.10.1"
+lifecycle = "2.8.7"
+junit = "4.13.2"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-activity = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity" }
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
