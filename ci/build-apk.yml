@@ -204,15 +204,20 @@ jobs:
           path: GPlates-Android-2.5.apk
           if-no-files-found: error
 
-      - name: Publish GitHub Release with the APK
+      - name: Publish GitHub Release with the APK and port source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v2.5.0-android.${{ github.run_number }}"
-          gh release create "$TAG" GPlates-Android-2.5.apk \
+          git archive --format=zip -o GPlates-Android-2.5-port.zip HEAD \
+            README.md BUILDING.md CONTROLS.md PORTING.md LICENSE \
+            app native patches tools gradle \
+            build.gradle.kts settings.gradle.kts gradle.properties
+          gh release create "$TAG" GPlates-Android-2.5.apk GPlates-Android-2.5-port.zip \
             --title "GPlates for Android 2.5 (Android 16 / One UI 9)" \
             --notes "Prebuilt APK - arm64-v8a, minSdk 26, targetSdk 36 (Android 16).
           Download GPlates-Android-2.5.apk below and install it directly - no build needed.
+          GPlates-Android-2.5-port.zip is the complete Android-port source tree.
           Full source and build instructions are in this repository." \
             --latest || \
-          gh release upload "$TAG" GPlates-Android-2.5.apk --clobber || true
+          gh release upload "$TAG" GPlates-Android-2.5.apk GPlates-Android-2.5-port.zip --clobber || true
