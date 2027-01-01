@@ -23,12 +23,12 @@ chrome, pinch zoom + roll, two-finger pan, long-press HUD, canvas-only mode.
 You don't have to. The repository ships a complete CI pipeline
 (`.github/workflows/android-apk.yml`): every push builds the full APK from
 source and publishes it — **Releases** on this repo carry ready-to-install
-`GPlates-2.5.0-android-arm64-v8a-debug.apk` files (also attached to every
+`GPlates-Android-2.5.apk` files (signed, installable; also attached to every
 `v*` tag; workflow runs expose the same file as an artifact).
 
 1. Grab the APK from **Releases** (or the latest Actions run).
 2. Copy it to your phone (Android 8.0+; arm64 — every modern Samsung).
-3. `adb install -r GPlates-…-debug.apk` (or tap it in My Files and allow
+3. `adb install -r GPlates-Android-2.5.apk` (or tap it in My Files and allow
    "install unknown apps").
 4. Open **GPlates** → hamburger ☰ → **Load demo data**.
 
@@ -95,7 +95,7 @@ and adapted only by tiny `#ifdef GPLATES_ANDROID` guards applied at build time
 | Gesture              | GPlates mobile            | Krita mobile analogue     |
 |----------------------|---------------------------|---------------------------|
 | One-finger drag      | Drag globe                | Pan canvas                |
-| Pinch                | Zoom + roll view          | Zoom & rotate canvas      |
+| Pinch                | Zoom + roll view           | Zoom & rotate canvas      |
 | Two-finger drag      | Rotate globe fast         | Pan canvas                |
 | Tap                  | Query position/features   | Tool invocation           |
 | Long press           | Touch HUD                 | Brush HUD                 |
