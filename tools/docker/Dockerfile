@@ -17,7 +17,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential cmake ninja-build git curl ca-certificates \
         python3 xsltproc bison pkg-config autoconf automake libtool \
-        swig unzip zip file patch \
+        swig unzip zip file sqlite3 patch \
     && rm -rf /var/lib/apt/lists/*
 
 # --- Android NDK -------------------------------------------------------------
@@ -46,8 +46,8 @@ RUN git clone --depth 1 -b v1.3.1 https://github.com/madler/zlib.git \
  && rm -rf zlib
 
 # --- Boost (headers + system + thread — the pieces GPlates' core links) --------
-RUN curl -fL -o /tmp/boost.tar.xj https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.xz \
- && tar xf /tmp/boost.tar.xj -C /tmp && cd /tmp/boost_1_86_0 \
+RUN curl -fL -o /tmp/boost.tar.xz https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.xz \
+ && tar xf /tmp/boost.tar.xz -C /tmp && cd /tmp/boost_1_86_0 \
  && ./bootstrap.sh --with-libraries=system,thread \
  && ./b2 toolset=clang-android target-os=android link=static variant=release \
       --with-system --with-thread \
@@ -55,13 +55,26 @@ RUN curl -fL -o /tmp/boost.tar.xj https://archives.boost.io/release/1.86.0/sourc
       -j"$(nproc)" install --prefix=$PREFIX \
  && rm -rf /tmp/boost*
 
+# --- SQLite3 (required by PROJ >= 3.11; no build-without-sqlite mode) -----------
+RUN curl -fL -o /tmp/sqlite.zip \
+      https://www.sqlite.org/2024/sqlite-amalgamation-3450100.zip \
+ && unzip -q /tmp/sqlite.zip -d /tmp \
+ && NDK_BIN="/opt/android-ndk-${NDK_VERSION}/toolchains/llvm/prebuilt/linux-x86_64/bin" \
+ && "$NDK_BIN/clang" --target=aarch64-linux-android-${API} -O2 -fPIC \
+      -c /tmp/sqlite-amalgamation-3450100/sqlite3.c -o /tmp/sqlite3.o \
+ && mkdir -p "$PREFIX/include" "$PREFIX/lib" \
+ && cp /tmp/sqlite-amalgamation-3450100/sqlite3.h "$PREFIX/include/" \
+ && "$NDK_BIN/llvm-ar" rcs "$PREFIX/lib/libsqlite3.a" /tmp/sqlite3.o \
+ && rm -rf /tmp/sqlite*
+
 # --- PROJ (required by GDAL) --------------------------------------------------
 RUN curl -fL -o /tmp/proj.tar.gz https://download.osgeo.org/proj/proj-9.5.0.tar.gz \
  && tar xf /tmp/proj.tar.gz -C /tmp \
  && cmake -S /tmp/proj-9.5.0 -B /tmp/proj-build -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE=$TOOLCHAIN -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-$API \
       -DCMAKE_INSTALL_PREFIX=$PREFIX -DBUILD_SHARED_LIBS=OFF \
-      -DENABLE_TIFF=OFF -DENABLE_CURL=OFF -DENABLE_SQLITE3=OFF -DBUILD_PROJSYNC=OFF -DBUILD_PROJINFO=OFF \
+      -DCMAKE_PREFIX_PATH=$PREFIX \
+      -DENABLE_TIFF=OFF -DENABLE_CURL=OFF -DBUILD_PROJSYNC=OFF -DBUILD_PROJINFO=OFF \
  && cmake --build /tmp/proj-build && cmake --install /tmp/proj-build \
  && rm -rf /tmp/proj*
 
